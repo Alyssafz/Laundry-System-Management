@@ -16,6 +16,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/', [T::class, 'dashboard'])->name('dashboard');
     Route::get('/dashboard/data', [T::class, 'data'])->name('dashboard.data');
+    Route::get('/transaksi', [T::class, 'index'])->name('transaksi.index');
+    Route::patch('/transaksi/{transaksi}/status', [T::class, 'status']);
+    Route::put('/transaksi/{transaksi}', [T::class, 'update']);
+    Route::delete('/transaksi/{transaksi}', [T::class, 'destroy']);
     Route::get('/transaksi/tambah', [T::class, 'create'])->name('transaksi.create');
     Route::post('/transaksi/hitung', [T::class, 'hitung'])->name('transaksi.hitung');
     Route::post('/transaksi', [T::class, 'store'])->name('transaksi.store');
