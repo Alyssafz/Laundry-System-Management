@@ -7,6 +7,7 @@
         'Nama kasir' => $t->nama_kasir,
         'Nama pelanggan' => $t->nama_pelanggan,
         'Pilihan laundry' => $t->jenis === 'cuci_setrika' ? 'Cuci Setrika' : 'Cuci Lipat',
+        'No. telp' => substr($t->no_telp, 0, -4) . 'xxxx', // 4 digit terakhir disensor
         'Total berat' => (float) $t->total_kg . ' kg',
         'Lama pengerjaan' => $t->hari . ' hari',
         'Harga per kg' => 'Rp ' . number_format(\App\Models\Transaksi::HARGA[$t->jenis][$t->hari], 0, ',', '.'),

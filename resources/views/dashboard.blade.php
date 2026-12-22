@@ -8,7 +8,7 @@
 </div>
 <div class="kotak table-responsive">
     <table class="table mb-0">
-        <thead><tr><th>No. nota</th><th>Nama pelanggan</th><th>Diproses oleh</th></tr></thead>
+        <thead><tr><th>No. nota</th><th>Nama pelanggan</th><th>No. telp</th><th>Diproses oleh</th></tr></thead>
         <tbody id="isi-tabel"></tbody>
     </table>
 </div>
@@ -19,8 +19,8 @@ function muat() {
     $.get('{{ route('dashboard.data') }}', function (d) {
         $('#belum').text(d.belum); $('#setrika').text(d.setrika); $('#lipat').text(d.lipat);
         const baris = d.rows.map(r => $('<tr>').append(
-            [r.nota, r.pelanggan, r.kasir].map(v => $('<td>').text(v)))); // .text() mencegah XSS
-        $('#isi-tabel').empty().append(baris.length ? baris : '<tr><td colspan="3">Belum ada pesanan.</td></tr>');
+            [r.nota, r.pelanggan, r.telp, r.karyawan].map(v => $('<td>').text(v)))); // .text() mencegah XSS
+        $('#isi-tabel').empty().append(baris.length ? baris : '<tr><td colspan="4">Belum ada pesanan yang diproses.</td></tr>');
     });
 }
 muat();

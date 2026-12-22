@@ -15,6 +15,7 @@
         <h5 class="text-white mb-4">Laundry</h5>
         <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'aktif' : '' }}">Beranda</a>
         <a href="{{ route('transaksi.create') }}" class="{{ request()->routeIs('transaksi.create') ? 'aktif' : '' }}">Tambah transaksi</a>
+        <a href="{{ route('transaksi.index') }}" class="{{ request()->routeIs('transaksi.index') ? 'aktif' : '' }}">Transaksi</a>
         <form method="post" action="{{ route('logout') }}" class="mt-4">@csrf
             <button class="btn btn-outline-light btn-sm w-100">Keluar ({{ auth()->user()->name }})</button>
         </form>

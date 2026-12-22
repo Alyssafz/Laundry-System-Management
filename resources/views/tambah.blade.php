@@ -3,8 +3,10 @@
 <h3 class="mb-3">Tambah transaksi</h3>
 <div id="pesan" class="alert alert-danger d-none"></div>
 <form id="form" class="kotak row g-3">
+    <div class="col-12">No. nota<input id="nota" class="form-control" value="{{ \App\Models\Transaksi::nextNota() }}" readonly></div>
     <div class="col-md-6">Nama kasir<input name="nama_kasir" class="form-control" required></div>
     <div class="col-md-6">Nama pelanggan<input name="nama_pelanggan" class="form-control" required></div>
+    <div class="col-12">No. telp<input type="tel" name="no_telp" class="form-control" inputmode="numeric" pattern="[0-9]{10,15}" title="10-15 digit angka" required></div>
     <div class="col-md-6">Tanggal<input type="date" name="tanggal" id="tanggal" class="form-control" required></div>
     <div class="col-md-6">Jam<input type="time" name="jam" id="jam" class="form-control" required></div>
     <div class="col-md-4">Total (kg)<input type="number" name="total_kg" id="kg" min="0.1" step="0.1" class="form-control hitung" required></div>
@@ -74,6 +76,7 @@ $('#form').on('submit', function (e) {
             $('#pdf').attr('href', r.pdf); $('#xlsx').attr('href', r.xlsx);
             new bootstrap.Modal('#popup').show();
             $('#form')[0].reset();
+            $('#nota').val(r.next);
         })
         .fail(x => $('#pesan').text(x.responseJSON?.message ?? 'Gagal menyimpan.').removeClass('d-none'))
         .always(() => $('#simpan').prop('disabled', false));
