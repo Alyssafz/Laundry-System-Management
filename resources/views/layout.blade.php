@@ -11,14 +11,20 @@
 <body>
 <div class="d-md-flex min-vh-100">
     @auth
-    <nav class="sidebar p-3">
+    <nav class="sidebar p-3 d-flex flex-column">
         <h5 class="text-white mb-4">Laundry</h5>
         <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'aktif' : '' }}">Beranda</a>
         <a href="{{ route('transaksi.create') }}" class="{{ request()->routeIs('transaksi.create') ? 'aktif' : '' }}">Tambah transaksi</a>
         <a href="{{ route('transaksi.index') }}" class="{{ request()->routeIs('transaksi.index') ? 'aktif' : '' }}">Transaksi</a>
-        <form method="post" action="{{ route('logout') }}" class="mt-4">@csrf
-            <button class="btn btn-outline-light btn-sm w-100">Keluar ({{ auth()->user()->name }})</button>
-        </form>
+        {{-- Profil dan logout menempel di bawah sidebar --}}
+        <div class="mt-auto">
+            @if (auth()->user()->role === 'karyawan')
+                <a href="{{ route('profil') }}" class="mb-2 {{ request()->routeIs('profil') ? 'aktif' : '' }}">Profil</a>
+            @endif
+            <form method="post" action="{{ route('logout') }}">@csrf
+                <button class="btn btn-danger w-100">Logout</button>
+            </form>
+        </div>
     </nav>
     @endauth
     <main class="flex-grow-1 p-4">@yield('isi')</main>
