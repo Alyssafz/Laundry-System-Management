@@ -14,8 +14,20 @@ class Transaksi extends Model
     protected $guarded = ['id'];
     protected $casts = ['waktu_masuk' => 'datetime', 'estimasi_selesai' => 'datetime'];
 
-    public function getNoNotaAttribute(): string
+    // Nomor nota berurutan: FMLK0001, FMLK0002, ...
+    public static function nextNota(): string
     {
-        return 'LD-' . str_pad($this->id, 5, '0', STR_PAD_LEFT);
+        $terakhir = (int) substr((string) static::latest('id')->value('no_nota'), 4);
+        return 'FMLK' . str_pad($terakhir + 1, 4, '0', STR_PAD_LEFT);
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(fn ($t) => $t->no_nota = static::nextNota());
+    }
+
+    public function pemroses()
+    {
+        return $this->belongsTo(User::class, 'diproses_oleh');
     }
 }
