@@ -28,8 +28,8 @@ class TransaksiController extends Controller
             'belum' => (clone $belum)->count(),
             'setrika' => (clone $belum)->where('jenis', 'cuci_setrika')->count(),
             'lipat' => (clone $belum)->where('jenis', 'cuci_lipat')->count(),
-            'rows' => (clone $belum)->latest('id')->take(10)->get()->map(fn ($t) => [
-                'nota' => $t->no_nota, 'pelanggan' => $t->nama_pelanggan, 'kasir' => $t->nama_kasir,
+            'rows' => Transaksi::with('pemroses')->where('status', 'proses')->latest('id')->take(10)->get()->map(fn ($t) => [
+                'nota' => $t->no_nota, 'pelanggan' => $t->nama_pelanggan, 'telp' => $t->no_telp, 'karyawan' => $t->pemroses?->name ?? '-',
             ]),
         ]);
     }
@@ -49,6 +49,7 @@ class TransaksiController extends Controller
         $d = $r->validate($this->aturanHarga + [
             'nama_kasir' => 'required|max:100',
             'nama_pelanggan' => 'required|max:100',
+            'no_telp' => 'required|digits_between:10,15',
             'tanggal' => 'required|date_format:Y-m-d',
             'jam' => 'required|date_format:H:i',
         ]);
@@ -59,9 +60,58 @@ class TransaksiController extends Controller
         $t = Transaksi::create($d);
 
         return response()->json([
+            'next' => Transaksi::nextNota(),
             'pdf' => route('transaksi.nota', [$t, 'pdf']),
             'xlsx' => route('transaksi.nota', [$t, 'xlsx']),
         ]);
+    }
+
+    // Daftar transaksi: search, filter/sorting, dan pagination
+    public function index(Request $r)
+    {
+        $q = Transaksi::with('pemroses');
+        if ($cari = trim((string) $r->query('cari'))) {
+            $q->where(fn ($w) => $w->where('no_nota', 'like', "%$cari%")->orWhere('no_telp', 'like', "%$cari%"));
+        }
+        if (in_array($r->query('status'), ['antrian', 'proses', 'selesai'])) {
+            $q->where('status', $r->query('status'));
+        }
+        match ($r->query('tanggal')) {
+            'terdekat' => $q->orderBy('estimasi_selesai'),
+            'terlama' => $q->orderByDesc('estimasi_selesai'),
+            default => $q->latest('id'), // data terbaru paling atas
+        };
+        $data = $q->paginate(10);
+        return view($r->ajax() ? 'tabel' : 'transaksi', compact('data'));
+    }
+
+    public function status(Request $r, Transaksi $transaksi)
+    {
+        $s = $r->validate(['status' => 'required|in:antrian,proses,selesai'])['status'];
+        if ($s !== $transaksi->status) {
+            $transaksi->status = $s;
+            // Nama pemroses = akun yang menekan "proses"; kembali ke antrian = dikosongkan
+            if ($s === 'proses') $transaksi->diproses_oleh = $r->user()->id;
+            if ($s === 'antrian') $transaksi->diproses_oleh = null;
+            $transaksi->save();
+        }
+        return response()->noContent();
+    }
+
+    public function update(Request $r, Transaksi $transaksi)
+    {
+        // Hanya nama dan no. telp yang boleh diubah
+        $transaksi->update($r->validate([
+            'nama_pelanggan' => 'required|max:100',
+            'no_telp' => 'required|digits_between:10,15',
+        ]));
+        return response()->noContent();
+    }
+
+    public function destroy(Transaksi $transaksi)
+    {
+        $transaksi->delete();
+        return response()->noContent();
     }
 
     public function nota(Transaksi $transaksi, string $format)
