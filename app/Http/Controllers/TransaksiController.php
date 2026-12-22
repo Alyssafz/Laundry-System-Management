@@ -150,9 +150,10 @@ class TransaksiController extends Controller
         return Excel::download(new class($baris) implements FromArray, ShouldAutoSize, WithStyles {
             public function __construct(private array $baris) {}
             public function array(): array { return array_map(fn ($b) => [$b], $this->baris); }
-            public function styles(Worksheet $sheet)
+            public function styles(Worksheet $sheet): ?array // tipe harus sama dengan WithStyles
             {
                 $sheet->getStyle('A:A')->getFont()->setName('Courier New'); // agar titik dua sejajar
+                return null; // style sudah diterapkan langsung ke sheet
             }
         }, $nama);
     }
