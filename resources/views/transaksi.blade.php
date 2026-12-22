@@ -16,6 +16,7 @@
             <button class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body row g-3">
+            <div class="col-12 seksi">Pengaturan laporan</div>
             <label class="col-6">Tanggal
                 <select id="f-tanggal" class="form-select">
                     <option value="">Semua</option><option value="terdekat">Estimasi terdekat</option><option value="terlama">Estimasi terlama</option>

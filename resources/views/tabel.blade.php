@@ -29,8 +29,8 @@
             <td>{{ $jenis }}</td>
             <td>
                 <div class="d-flex flex-column gap-1">
-                @foreach (['antrian' => 'danger', 'proses' => 'orange', 'selesai' => 'success'] as $s => $warna)
-                    <button class="badge border-0 status bg-{{ $t->status === $s ? $warna : 'secondary bg-opacity-50' }}"
+                @foreach (['antrian' => 'is-red', 'proses' => 'is-amber', 'selesai' => 'is-green'] as $s => $warna)
+                    <button class="sp-badge status {{ $t->status === $s ? $warna : 'is-off' }}"
                         data-id="{{ $t->id }}" data-status="{{ $s }}">{{ ucfirst($s) }}</button>
                 @endforeach
                 </div>

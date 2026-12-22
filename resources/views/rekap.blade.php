@@ -2,7 +2,7 @@
 @section('isi')
 <h3 class="mb-3">Rekap</h3>
 <div class="kotak">
-    <label class="mb-3">Periode<input type="month" id="periode" class="form-control" value="{{ $periode }}"></label>
+    <label class="periode mb-3">Periode<input type="month" id="periode" class="form-control" value="{{ $periode }}"></label>
     <div id="tabel" class="table-responsive">@include('tabel-rekap')</div>
 </div>
 @endsection

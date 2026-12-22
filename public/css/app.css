@@ -1,10 +1,58 @@
-body{background:#eef5f8;color:#12343b}
-.sidebar{background:#0f4c5c;min-width:220px}
-.sidebar a{color:#fff;display:block;padding:10px 12px;text-decoration:none;border-radius:6px}
-.sidebar a.aktif{background:#1b7f8e}
-.kotak{background:#fff;border-top:5px solid #1b7f8e;border-radius:8px;padding:20px}
-.kotak strong{font-size:2.6rem;display:block}
-.bg-orange{background:#f08c00}
-/* Sidebar tetap setinggi layar saat halaman di-scroll */
+/* Warna acuan dari report-table.css */
+:root{--bg:#F8FAFF;--border:#E2E8F4;--text:#0F172A;--muted:#5A6A85;--accent:#4F46E5;--blue:#2F6FED;--navy:#1E293B}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px}
+
+/* Sidebar gelap hanya ikon */
+.sidebar{background:var(--navy);width:72px;flex-shrink:0;align-items:stretch}
+.sidebar a,.sidebar button{display:flex;justify-content:center;align-items:center;width:100%;height:52px;border:0;border-left:3px solid transparent;background:none;color:#CBD5E1;font-size:21px;text-decoration:none}
+.sidebar a:hover,.sidebar a.aktif{background:#22375C;color:#60A5FA}
+.sidebar a.aktif{border-left-color:var(--blue)}
+.sidebar .keluar{color:#F87171}
+.logo{width:42px;height:42px;margin:12px auto;border-radius:9px;background:#1A73E8;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 @media(min-width:768px){.sidebar{position:sticky;top:0;height:100vh}}
+@media(max-width:767px){.sidebar{width:100%;flex-direction:row!important}.logo{display:none}}
+
+/* Judul halaman menjadi header atas */
+main{position:relative;min-width:0;padding:0 24px 24px}
+main h3{margin:0 -24px 20px!important;padding:0 24px;height:64px;line-height:64px;background:#fff;border-bottom:1px solid var(--border);font-size:21px;font-weight:700;text-align:left!important}
+.info-user{position:absolute;top:16px;right:24px;display:flex;gap:12px;align-items:center}
+.pill{padding:4px 12px;border:1px solid #BFDBFE;border-radius:999px;background:#EFF6FF;color:#1D6FD8;font-size:13px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#1A73E8;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media(max-width:767px){.info-user .pill{display:none}}
+
+.kotak{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.kotak strong{font-size:2.4rem;display:block;color:var(--accent)}
 .foto{width:140px;height:140px;object-fit:cover;border-radius:50%}
+
+/* Tabel */
+.table{--bs-table-bg:transparent;margin-bottom:0}
+.table thead th{background:var(--bg);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:12px;padding:15px 16px;border-bottom:2px solid var(--border);white-space:nowrap}
+.table td{padding:14px 16px;border-color:#F1F4FA}
+.table tbody tr:hover td{background:#FAFBFF}
+
+/* Status seperti badge Otorisasi */
+.sp-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:0;border-radius:999px;font-size:12px;font-weight:600}
+.sp-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.is-red{background:#FDEAEA;color:#DC2626}.is-amber{background:#FEF3E0;color:#EA7A0C}
+.is-green{background:#E7F7ED;color:#16A34A}.is-off{background:#F1F3F6;color:#9CA3AF}
+
+/* Input, pencarian, tombol */
+.form-control,.form-select{border:1.5px solid var(--border);border-radius:9px;font-size:14px;padding:9px 12px}
+.form-control:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.08)}
+#cari{padding-left:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235A6A85' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 12px center}
+.btn{border-radius:9px;font-weight:600;font-size:13.5px;padding:8px 18px}
+.btn-sm{padding:4px 12px}
+.btn-primary{background:var(--blue);border-color:var(--blue)}
+.btn-success{border:0;background:linear-gradient(135deg,#16A34A,#15803D);box-shadow:0 4px 14px rgba(22,163,74,.28)}
+.btn-light{background:#F4F5FA;color:#6B7280}
+
+/* Periode */
+.periode{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.periode .form-control{border:0;padding:4px;color:var(--accent);font-weight:700;box-shadow:none}
+
+/* Pop out */
+.modal-content{border:0;border-radius:18px;box-shadow:0 24px 60px -20px rgba(20,30,60,.25)}
+.modal-header,.modal-body,.modal-footer{padding:20px 24px}
+.modal-title{font-size:17px;font-weight:700}
+#filter .form-select{border-radius:14px;margin-top:6px}
+#filter label,.seksi{font-size:11px;font-weight:700;letter-spacing:.05em;color:#9297A8;text-transform:uppercase}
