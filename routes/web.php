@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\TransaksiController as T;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,8 @@ Route::middleware('guest')->controller(AuthController::class)->group(function ()
 // Route yang wajib login
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/profil', [ProfilController::class, 'index'])->name('profil');
+    Route::post('/profil/foto', [ProfilController::class, 'foto'])->name('profil.foto');
     Route::get('/', [T::class, 'dashboard'])->name('dashboard');
     Route::get('/dashboard/data', [T::class, 'data'])->name('dashboard.data');
     Route::get('/transaksi', [T::class, 'index'])->name('transaksi.index');
