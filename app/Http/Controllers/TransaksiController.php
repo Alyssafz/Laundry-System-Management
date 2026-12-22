@@ -94,6 +94,8 @@ class TransaksiController extends Controller
             // Nama pemroses = akun yang menekan "proses"; kembali ke antrian = dikosongkan
             if ($s === 'proses') $transaksi->diproses_oleh = $r->user()->id;
             if ($s === 'antrian') $transaksi->diproses_oleh = null;
+            // Langsung "selesai" tanpa "proses": dicatat atas nama karyawan yang mengklik
+            if ($s === 'selesai' && $r->user()->role === 'karyawan') $transaksi->diproses_oleh ??= $r->user()->id;
             $transaksi->save();
         }
         return response()->noContent();

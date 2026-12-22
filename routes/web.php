@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\TransaksiController as T;
@@ -17,6 +18,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/profil', [ProfilController::class, 'index'])->name('profil');
     Route::post('/profil/foto', [ProfilController::class, 'foto'])->name('profil.foto');
+    // Menu khusus admin (dicek di AdminController)
+    Route::get('/karyawan', [AdminController::class, 'karyawan'])->name('karyawan');
+    Route::put('/karyawan/{user}', [AdminController::class, 'update']);
+    Route::get('/rekap', [AdminController::class, 'rekap'])->name('rekap');
     Route::get('/', [T::class, 'dashboard'])->name('dashboard');
     Route::get('/dashboard/data', [T::class, 'data'])->name('dashboard.data');
     Route::get('/transaksi', [T::class, 'index'])->name('transaksi.index');

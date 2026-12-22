@@ -16,6 +16,10 @@
         <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'aktif' : '' }}">Beranda</a>
         <a href="{{ route('transaksi.create') }}" class="{{ request()->routeIs('transaksi.create') ? 'aktif' : '' }}">Tambah transaksi</a>
         <a href="{{ route('transaksi.index') }}" class="{{ request()->routeIs('transaksi.index') ? 'aktif' : '' }}">Transaksi</a>
+        @if (auth()->user()->role === 'admin')
+            <a href="{{ route('karyawan') }}" class="{{ request()->routeIs('karyawan') ? 'aktif' : '' }}">Data karyawan</a>
+            <a href="{{ route('rekap') }}" class="{{ request()->routeIs('rekap') ? 'aktif' : '' }}">Rekap</a>
+        @endif
         {{-- Profil dan logout menempel di bawah sidebar --}}
         <div class="mt-auto">
             @if (auth()->user()->role === 'karyawan')
