@@ -12,9 +12,9 @@ class AuthController extends Controller
 
     public function login(Request $r)
     {
-        $data = $r->validate(['email' => 'required|email', 'password' => 'required']);
+        $data = $r->validate(['email' => 'required|email', 'password' => 'required', 'role' => 'required|in:admin,karyawan']);
         if (!Auth::attempt($data)) {
-            return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+            return back()->withErrors(['email' => 'Email, password, atau pilihan masuk salah.'])->onlyInput('email');
         }
         $r->session()->regenerate(); // cegah session fixation
         return redirect()->intended('/');
