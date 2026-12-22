@@ -3,11 +3,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Transaksi;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Maatwebsite\Excel\Concerns\FromView;
+use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Facades\Excel;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class TransaksiController extends Controller
 {
@@ -114,16 +115,45 @@ class TransaksiController extends Controller
         return response()->noContent();
     }
 
+    // Isi nota berupa teks biasa, dipakai bersama oleh PDF dan XLSX
+    private function barisNota(Transaksi $t): array
+    {
+        $isi = [
+            'No. nota' => $t->no_nota,
+            'Nama kasir' => $t->nama_kasir,
+            'Tanggal order' => $t->waktu_masuk->format('d/m/Y, H:i'),
+            'Estimasi selesai' => $t->estimasi_selesai->format('d/m/Y, H:i'),
+            'Nama pelanggan' => $t->nama_pelanggan,
+            'No. telp' => substr($t->no_telp, 0, -4) . 'xxxx', // 4 digit terakhir disensor
+            'Total kg' => (float) $t->total_kg . ' kg',
+        ];
+        $baris = ['NOTA LAUNDRY', ''];
+        foreach ($isi as $label => $nilai) {
+            $baris[] = str_pad($label, 17) . ': ' . $nilai;
+        }
+        array_push($baris, '', '', ''); // tiga baris kosong (enter)
+        $harga = 'Rp ' . number_format($t->total_harga, 0, ',', '.');
+        // Subtotal sama dengan total karena tidak ada PPN
+        $baris[] = str_pad('Subtotal', 17) . ': ' . $harga;
+        $baris[] = str_pad('Total', 17) . ': ' . $harga;
+        return $baris;
+    }
+
     public function nota(Transaksi $transaksi, string $format)
     {
         $nama = "nota-{$transaksi->no_nota}.{$format}";
+        $baris = $this->barisNota($transaksi);
         if ($format === 'pdf') {
-            return Pdf::loadView('nota', ['t' => $transaksi])->setPaper('a5')->download($nama);
+            return Pdf::loadView('nota', ['baris' => $baris])->setPaper('a5')->download($nama);
         }
-        // XLSX memakai tampilan nota yang sama dengan PDF
-        return Excel::download(new class($transaksi) implements FromView, ShouldAutoSize {
-            public function __construct(private Transaksi $t) {}
-            public function view(): View { return view('nota', ['t' => $this->t]); }
+        // XLSX: satu baris teks per sel di kolom A, tanpa tabel
+        return Excel::download(new class($baris) implements FromArray, ShouldAutoSize, WithStyles {
+            public function __construct(private array $baris) {}
+            public function array(): array { return array_map(fn ($b) => [$b], $this->baris); }
+            public function styles(Worksheet $sheet)
+            {
+                $sheet->getStyle('A:A')->getFont()->setName('Courier New'); // agar titik dua sejajar
+            }
         }, $nama);
     }
 }
