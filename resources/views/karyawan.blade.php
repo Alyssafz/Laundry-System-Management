@@ -37,6 +37,13 @@ $('#tabel').on('click', '.edit', function () {
     $('#telp').val($(this).attr('data-telp')); // attr() menjaga angka 0 di depan
     modal.show();
 });
+// Konfirmasi dulu sebelum menghapus akun
+$('#tabel').on('click', '.hapus', function () {
+    if (!confirm(`Hapus akun ${$(this).attr('data-name')}?`)) return;
+    $.post(`{{ url('karyawan') }}/${$(this).data('id')}`, { _method: 'DELETE' })
+        .done(() => muat(1))
+        .fail(x => alert(x.responseJSON?.message ?? 'Gagal menghapus.'));
+});
 $('#form-edit').on('submit', function (e) {
     e.preventDefault();
     $.post(`{{ url('karyawan') }}/${id}`, $(this).serialize() + '&_method=PUT')

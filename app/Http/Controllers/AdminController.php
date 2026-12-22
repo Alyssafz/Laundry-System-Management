@@ -6,6 +6,7 @@ use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller implements HasMiddleware
 {
@@ -34,6 +35,15 @@ class AdminController extends Controller implements HasMiddleware
             'name' => 'required|max:100',
             'no_telp' => 'nullable|digits_between:10,15',
         ]))->save();
+        return response()->noContent();
+    }
+
+    // Hapus akun karyawan beserta fotonya; email bisa didaftarkan ulang
+    public function destroy(User $user)
+    {
+        abort_unless($user->role === 'karyawan', 404);
+        if ($user->foto) Storage::disk('public')->delete($user->foto);
+        $user->delete();
         return response()->noContent();
     }
 
